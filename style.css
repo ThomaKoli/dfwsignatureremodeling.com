@@ -1,0 +1,470 @@
+/* --- 1. Global Setup & Variables --- */
+@import url("https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;700;900&display=swap");
+
+:root {
+  --bg-white: #ffffff;
+  --text-dark: #333333;
+  --accent-gold: #feb404;
+  --secondary-bg: #f9f9f9;
+  --border-light: #e0e0e0;
+  --font-main: "Red Hat Display", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--text-dark);
+  background-color: var(--bg-white);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  color: var(--text-dark);
+}
+
+h1 {
+  font-size: 3rem;
+}
+h2 {
+  font-size: 2.5rem;
+}
+h3 {
+  font-size: 1.75rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  max-width: 70ch; /* Improves readability */
+}
+
+a {
+  color: var(--accent-gold);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 0;
+}
+
+section {
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+section:nth-child(even) {
+  background-color: var(--secondary-bg);
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: var(--accent-gold);
+  color: var(--bg-white);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #e4a203;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.sub-headline {
+  font-size: 1.2rem;
+  color: #555;
+  max-width: 65ch;
+  margin: 0 auto 2rem auto;
+  text-align: center;
+}
+
+.section-headline {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.section-headline h2 {
+  color: var(--text-dark);
+}
+
+.section-headline h2 span {
+  color: var(--accent-gold);
+}
+
+/* --- 2. Header & Navigation --- */
+header {
+  background-color: var(--bg-white);
+  padding: 1rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-placeholder {
+  font-weight: 900;
+  font-size: 1.5rem;
+  color: var(--text-dark);
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+header nav a {
+  color: var(--text-dark);
+  font-weight: 700;
+  padding: 0.5rem 0;
+  position: relative;
+}
+
+header nav a:not(.button)::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  display: block;
+  margin-top: 5px;
+  right: 0;
+  background: var(--accent-gold);
+  transition: width 0.3s ease;
+}
+
+header nav a:not(.button):hover::after {
+  width: 100%;
+  left: 0;
+  background: var(--accent-gold);
+}
+
+.header-contact {
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-right: 1rem;
+}
+
+/* --- 3. Footer --- */
+footer {
+  background-color: var(--text-dark);
+  color: var(--bg-white);
+  padding: 4rem 5% 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.footer-column h4 {
+  color: var(--bg-white);
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.footer-column h4::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40px;
+  height: 3px;
+  background-color: var(--accent-gold);
+}
+
+.footer-column p,
+.footer-column a,
+.footer-column li {
+  color: #ccc;
+  font-size: 0.95rem;
+}
+
+.footer-column ul {
+  list-style: none;
+}
+
+.footer-column ul li {
+  margin-bottom: 0.75rem;
+}
+
+.footer-column ul a:hover {
+  color: var(--bg-white);
+}
+
+.social-icons {
+  margin-top: 1.5rem;
+}
+
+.social-icons a {
+  font-size: 1.5rem;
+  margin-right: 1rem;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: var(--accent-gold);
+}
+
+.trust-seals-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.trust-seal-placeholder {
+  background-color: #555;
+  color: #ccc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid #444;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+/* --- 4. Homepage Sections --- */
+.hero-section {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.hero-section h1 {
+  color: var(--accent-gold);
+}
+
+.icon-list {
+  list-style: none;
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  text-align: left;
+}
+
+.icon-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 300px;
+}
+
+.icon-list i {
+  color: var(--accent-gold);
+  font-size: 1.5rem;
+  margin-top: 5px;
+}
+
+.placeholder-image {
+  background-color: #e0e0e0;
+  width: 100%;
+  min-height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  color: #888;
+  border-radius: 8px;
+  margin: 2rem 0;
+}
+
+.client-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.client-grid .placeholder-image {
+  min-height: 300px;
+}
+
+blockquote {
+  font-size: 1.25rem;
+  font-style: italic;
+  border-left: 4px solid var(--accent-gold);
+  padding-left: 1.5rem;
+  margin: 2rem auto;
+  max-width: 60ch;
+}
+
+blockquote footer {
+  font-style: normal;
+  font-weight: 700;
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: var(--text-dark);
+  background: none;
+  padding: 0;
+}
+
+.as-seen-in {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  margin-top: 2rem;
+  filter: grayscale(100%);
+  opacity: 0.6;
+}
+
+.as-seen-in .logo-placeholder-small {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.before-after-slider {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 2rem auto;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.before-after-container {
+  display: flex;
+  width: 100%;
+}
+
+.image-container {
+  position: relative;
+  width: 50%;
+  overflow: hidden;
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.image-container .placeholder-image {
+  border-radius: 0;
+}
+
+.image-label {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  font-weight: 700;
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.resource-card {
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.resource-card .placeholder-image {
+  min-height: 200px;
+  margin-top: 0;
+}
+
+.resource-card h4 {
+  margin-top: 1rem;
+  color: var(--text-dark);
+}
+
+/* --- 5. Responsive Design --- */
+@media (max-width: 1024px) {
+  header nav {
+    display: none; /* Hide nav for mobile, will be handled by JS */
+  }
+  /* Add hamburger menu styles here later if needed */
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+  h2 {
+    font-size: 2rem;
+  }
+
+  .container,
+  section {
+    padding: 3rem 0;
+  }
+
+  .icon-list {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .before-after-container {
+    flex-direction: column;
+  }
+
+  .image-container {
+    width: 100%;
+  }
+}
+/* --- 6. Logo Styling --- */
+
+.logo-link img {
+    height: 50px; /* Adjust this value to make your logo bigger or smaller */
+    width: auto;
+    display: block; /* Helps with alignment */
+    padding-right: 25px;
+}
+
+footer .logo-link img {
+    height: 60px; /* You can have a slightly larger logo in the footer if you wish */
+    margin-bottom: 1rem;
+}
